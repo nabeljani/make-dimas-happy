@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ILYSB cayangku👾</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+    :root {
+      --bg-dark: #100b24;
+      --win-bg: rgba(30, 22, 59, 0.92);
+      --neon-pink: #ff4d8d;
+      --neon-cyan: #00f5d4;
+      --neon-yellow: #fee440;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #fff;
+      font-family: 'VT323', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      transition: background-color 0.25s ease;
+    }
+
+    body.damage-flash {
+      background-color: #450a1e;
+    }
+
+    /* =========================================
+       RICH ANIMATED RETRO BACKGROUND (NO MORE EMPTY!)
+       ========================================= */
+    .aurora-bg {
+      position: fixed;
+      inset: -30%;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 77, 141, 0.24), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(0, 245, 212, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(114, 9, 183, 0.25), transparent 55%);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { transform: translate(-3%, 3%) rotate(6deg) scale(1.08); }
+    }
+
+    .retro-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(0, 245, 212, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 77, 141, 0.08) 1px, transparent 1px);
+      background-size: 38px 38px;
+      animation: gridScroll 14s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes gridScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 38px 76px; }
+    }
+
+    /* Ambient Floating Particles Container */
+    #ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .ambient-particle {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0.7;
+      animation: floatAmbient linear forwards;
+      filter: drop-shadow(0 0 6px rgba(255, 77, 141, 0.5));
+    }
+
+    @keyframes floatAmbient {
+      0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(-110vh) translateX(var(--sway)) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* Shooting Stars */
+    .shooting-star {
+      position: fixed;
+      width: 110px;
+      height: 2px;
+      background: linear-gradient(90deg, #fff, var(--neon-cyan), transparent);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      animation: shootStar 5s ease-in-out infinite;
+    }
+
+    @keyframes shootStar {
+      0% { transform: translate(0, 0) rotate(-32deg); opacity: 0; }
+      8% { opacity: 0.95; }
+      28% { transform: translate(-420px, 265px) rotate(-32deg); opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    /* Subtle CRT Scanlines */
+    .crt-overlay {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 998;
+    }
+
+    /* Smooth Screen Shake */
+    .shake {
+      animation: screenShake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes screenShake {
+      10%, 90% { transform: translate3d(-4px, 1px, 0); }
+      20%, 80% { transform: translate3d(5px, -2px, 0); }
+      30%, 50%, 70% { transform: translate3d(-7px, 2px, 0); }
+      40%, 60% { transform: translate3d(7px, -1px, 0); }
+    }
+
+    /* Smooth Click Sparkle */
+    .pixel-spark {
+      position: fixed;
+      pointer-events: none;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: var(--neon-yellow);
+      text-shadow: 2px 2px #000;
+      animation: floatPixel 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 999;
+    }
+
+    @keyframes floatPixel {
+      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+      100% { transform: translate(-50%, -190%) scale(1.25); opacity: 0; }
+    }
+
+    /* Smooth Slide System */
+    .slide {
+      display: none;
+      min-height: 100vh;
+      padding: 28px 16px 115px;
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      animation: smoothAppear 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes smoothAppear {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Retro Window Box */
+    .retro-window {
+      width: 100%;
+      max-width: 560px;
+      background: var(--win-bg);
+      backdrop-filter: blur(8px);
+      border: 3px solid #fff;
+      box-shadow: 6px 6px 0px var(--neon-pink), 12px 12px 0px rgba(0, 245, 212, 0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .window-header {
+      background: linear-gradient(90deg, var(--neon-pink), #7209b7);
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #fff;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      display: inline-block;
+    }
+
+    .window-body {
+      padding: 22px 18px;
+      text-align: center;
+    }
+
+    h1, h2 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--neon-cyan);
+      text-shadow: 3px 3px 0px #000;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 21px;
+      color: #e2e8f0;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    /* Smooth Bouncy Pixel Buttons */
+    .btn-retro {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      padding: 13px 18px;
+      background: var(--neon-pink);
+      color: #fff;
+      border: 3px solid #fff;
+      box-shadow: 4px 4px 0px #000;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease;
+      line-height: 1.4;
+    }
+
+    .btn-retro:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 6px 6px 0px #000;
+    }
+
+    .btn-retro:active {
+      transform: translate(3px, 3px) scale(0.98);
+      box-shadow: 1px 1px 0px #000;
+    }
+
+    .btn-cyan {
+      background: var(--neon-cyan);
+      color: #0b091a;
+    }
+
+    .btn-yellow {
+      background: var(--neon-yellow);
+      color: #0b091a;
+    }
+
+    .btn-dark {
+      background: #2b2152;
+      color: #fff;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 20;
+    }
+
+    /* =========================================
+       SLIDE 2: HUJAN FOTO POLAROID RETRO
+       ========================================= */
+    .rain-arena {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      height: 440px;
+      background: rgba(11, 9, 26, 0.78);
+      backdrop-filter: blur(4px);
+      border: 3px solid var(--neon-cyan);
+      box-shadow: 6px 6px 0px var(--neon-pink);
+      overflow: hidden;
+    }
+
+    .rain-polaroid {
+      position: absolute;
+      top: -175px;
+      width: 118px;
+      background: #fff;
+      padding: 5px 5px 16px;
+      border: 2px solid #000;
+      box-shadow: 4px 4px 0px var(--neon-pink);
+      cursor: pointer;
+      animation: photoRainFall linear forwards;
+      transition: box-shadow 0.25s ease;
+      will-change: transform;
+    }
+
+    .rain-polaroid:hover {
+      animation-play-state: paused;
+      z-index: 50;
+      box-shadow: 0 0 18px var(--neon-yellow), 6px 6px 0px var(--neon-yellow);
+    }
+
+    .rain-arena.paused .rain-polaroid {
+      animation-play-state: paused;
+    }
+
+    .rain-polaroid img {
+      width: 100%;
+      height: 108px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid #000;
+      pointer-events: none;
+    }
+
+    .rain-polaroid span {
+      display: block;
+      color: #000;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 7.5px;
+      text-align: center;
+      margin-top: 6px;
+      pointer-events: none;
+    }
+
+    @keyframes photoRainFall {
+      0% {
+        transform: translateY(0) rotate(var(--rot-start));
+      }
+      100% {
+        transform: translateY(650px) rotate(var(--rot-end));
+      }
+    }
+
+    /* Modal Zoom Foto */
+    #photo-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 9, 26, 0.92);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+      animation: fadeOverlay 0.25s ease;
+    }
+
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    #photo-modal.open { display: flex; }
+
+    #photo-modal img {
+      max-width: 86%;
+      max-height: 64vh;
+      border: 6px solid #fff;
+      box-shadow: 8px 8px 0px var(--neon-pink);
+      animation: smoothAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #modal-caption {
+      margin-top: 16px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--neon-yellow);
+      text-align: center;
+    }
+
+    /* SLIDE 3: MOOD BOOSTER & STRESS SMASHER */
+    .mood-meter-wrap {
+      width: 100%;
+      background: #0b091a;
+      border: 3px solid #fff;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+
+    .mood-bar {
+      height: 18px;
+      width: 35%;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-yellow), var(--neon-cyan));
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stress-btn {
+      background: #2b2152;
+      border: 3px solid var(--neon-cyan);
+      box-shadow: 4px 4px 0px #000;
+      padding: 14px 10px;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .stress-btn:hover {
+      transform: translateY(-3px);
+      background: #362966;
+    }
+
+    .stress-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #000;
+    }
+
+    .stress-btn span.ico { font-size: 28px; }
+    .stress-btn span.lbl {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      line-height: 1.4;
+      color: var(--neon-yellow);
+    }
+
+    .comfort-console {
+      background: #0b091a;
+      border: 2px dashed var(--neon-pink);
+      padding: 14px;
+      min-height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      line-height: 1.35;
+      color: #fff;
+      transition: all 0.25s ease;
+    }
+
+    /* =========================================
+       SLIDE 4: MINI GAME - TAP NANAT & DODGE SPIKES
+       ========================================= */
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 480px;
+      background: var(--win-bg);
+      border: 3px solid #fff;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9.5px;
+    }
+
+    .exp-bar-wrap {
+      width: 100%;
+      max-width: 480px;
+      height: 16px;
+      background: #0b091a;
+      border: 2px solid #fff;
+      padding: 2px;
+      margin-bottom: 10px;
+    }
+
+    .exp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #game-arena {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 315px;
+      background: rgba(11, 9, 26, 0.88);
+      border: 3px solid var(--neon-cyan);
+      box-shadow: 6px 6px 0px var(--neon-pink);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 16px;
+    }
+
+    .game-entity {
+      position: absolute;
+      top: -65px;
+      cursor: pointer;
+      animation: dropEntity linear forwards;
+      transition: transform 0.12s ease;
+      will-change: transform;
+    }
+
+    .game-entity:active {
+      transform: scale(0.85);
+    }
+
+    .nanat-target {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 3px solid var(--neon-pink);
+      box-shadow: 0 0 14px rgba(255, 77, 141, 0.85);
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .nanat-target img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .spike-target {
+      font-size: 38px;
+      filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.8));
+      line-height: 1;
+    }
+
+    /* Foto Nanat2 saat game selesai */
+    /* Foto Nanat2 saat game selesai */
+    .reward-photo {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      box-shadow: 0 0 18px var(--neon-pink), 0 0 0 3px var(--neon-cyan);
+      object-fit: cover;
+      margin-bottom: 12px;
+      animation: smoothAppear 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes dropEntity {
+      0% { transform: translateY(0) rotate(-6deg); }
+      100% { transform: translateY(400px) rotate(10deg); }
+    }
+
+    /* SLIDE 5: TOMBOL KABUR */
+    .trap-box {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 250px;
+      background: var(--win-bg);
+      border: 3px solid #fff;
+      box-shadow: 6px 6px 0px var(--neon-cyan);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .trap-buttons {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 22px;
+    }
+
+    #btn-yes {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #btn-no {
+      transition: left 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* SLIDE 6: SURAT UTAMA */
+    .love-note {
+      background: #0b091a;
+      border: 2px solid var(--neon-cyan);
+      padding: 18px;
+      line-height: 1.5;
+      font-size: 20px;
+      text-align: left;
+      min-height: 210px;
+      color: #f8fafc;
+    }
+
+    /* Smooth Confetti */
+    .confetti {
+      position: fixed;
+      top: -15px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 300;
+      animation: confettiFall 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes confettiFall {
+      to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(30, 22, 59, 0.95);
+      backdrop-filter: blur(8px);
+      border: 3px solid #fff;
+      box-shadow: 4px 4px 0px #000;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 90;
+    }
+
+    .dots { display: flex; gap: 6px; }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: #475569;
+      border: 1px solid #fff;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .dot.active {
+      background: var(--neon-yellow);
+      width: 22px;
+    }
+
+    .music-toggle {
+      font-family: 'Press Start 2P', monospace;
+      background: var(--neon-pink);
+      color: #fff;
+      border: 2px solid #fff;
+      padding: 6px 10px;
+      font-size: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s ease;
+    }
+
+    .music-toggle:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Layered Animated Background -->
+  <div class="aurora-bg"></div>
+  <div class="retro-grid"></div>
+  <div id="ambient-bg"></div>
+  <div class="shooting-star" style="top: 10%; right: 8%; animation-delay: 0.5s;"></div>
+  <div class="shooting-star" style="top: 32%; right: 20%; animation-delay: 2.8s;"></div>
+  <div class="crt-overlay"></div>
+
+  <!-- Audio (Pastikan file sudah bernama ilysb.mp3) -->
+  <audio id="bg-music" loop>
+    <source src="ilysb.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- SLIDE 1: RETRO BOOT SCREEN -->
+  <section id="slide-1" class="slide active">
+    <div class="retro-window">
+      <div class="window-header">
+        <span>SAFE_SPACE_OS v1.0</span>
+        <div class="window-dots"><span></span><span></span><span></span></div>
+      </div>
+      <div class="window-body">
+        <p style="font-family:'Press Start 2P'; font-size:10px; color:var(--neon-yellow); margin-bottom:12px;">
+          ★ PLAYER 1: DIMAS ★
+        </p>
+        <h1>TAKE A BREATH & CHILL 👾</h1>
+        <p class="subtitle">
+          Lagi cape ya? Sini istirahat sebentar. Aku sayang kamu jadi aku bikinin dunia kecil buat kamu. Nyalain suaranya dulu ya!
+        </p>
+        <button class="btn-retro" onclick="startJourney()">▶ PRESS START (PLAY ILYSB)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: HUJAN 9 FOTO -->
+  <section id="slide-2" class="slide">
+    <h2>MEMORY RAIN 🌧️📸</h2>
+    <p class="subtitle" style="margin-bottom:12px;">
+      Tangkap / klik foto yang jatuh buat nge-zoom!
+    </p>
+
+    <div class="rain-arena" id="rain-arena"></div>
+
+    <div class="nav-buttons">
+      <button class="btn-retro btn-dark" onclick="navSlide(1)">◀ BACK</button>
+      <button class="btn-retro btn-yellow" id="pause-rain-btn" onclick="toggleRainPause()">⏸ PAUSE HUJAN</button>
+      <button class="btn-retro btn-cyan" onclick="navSlide(3)">MOOD BOOSTER ▶</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: MOOD BOOSTER & STRESS SMASHER -->
+  <section id="slide-3" class="slide">
+    <div class="retro-window">
+      <div class="window-header">
+        <span>STRESS_SMASHER.EXE</span>
+        <div class="window-dots"><span></span><span></span></div>
+      </div>
+      <div class="window-body">
+        <h2>BUANG BAD MOOD 💥</h2>
+        <p class="subtitle" style="margin-bottom:10px;">
+          Pencet tombol di bawah buat ngancurin kesel & naikin mood kamu!
+        </p>
+
+        <div style="display:flex; justify-content:space-between; font-family:'Press Start 2P'; font-size:9px; margin-bottom:6px;">
+          <span>MOOD METER</span>
+          <span id="mood-percent" style="color:var(--neon-yellow);">35%</span>
+        </div>
+        <div class="mood-meter-wrap">
+          <div class="mood-bar" id="mood-bar"></div>
+        </div>
+
+        <div class="stress-grid">
+          <button class="stress-btn" onclick="smashStress('smash')">
+            <span class="ico">🔨</span>
+            <span class="lbl">HANCURIN KESEL</span>
+          </button>
+          <button class="stress-btn" onclick="smashStress('trash')">
+            <span class="ico">🗑️</span>
+            <span class="lbl">BUANG BEBAN</span>
+          </button>
+          <button class="stress-btn" onclick="smashStress('breath')">
+            <span class="ico">🌬️</span>
+            <span class="lbl">TARIK NAPAS</span>
+          </button>
+          <button class="stress-btn" onclick="smashStress('hug')">
+            <span class="ico">🫂</span>
+            <span class="lbl">PELUK VIRTUAL</span>
+          </button>
+        </div>
+
+        <div class="comfort-console" id="comfort-text">
+          Tap salah satu tombol di atas ya, sayanggg... ✨
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-retro btn-dark" onclick="navSlide(2)">◀ GALLERY</button>
+      <button class="btn-retro btn-yellow" onclick="navSlide(4)">MINI-GAME ▶</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: MINI GAME - TAP NANAT & DODGE SPIKES -->
+  <section id="slide-4" class="slide">
+    <h2>CATCH ME & DODGE SPIKES 🕹️</h2>
+    <p class="subtitle" style="margin-bottom:10px;">
+      Tap foto aku (+15 EXP), hindari Spike (-20 EXP)!
+    </p>
+
+    <div class="game-hud">
+      <span>LVL <b id="game-lvl" style="color:var(--neon-pink);">1</b> | EXP: <b id="game-exp" style="color:var(--neon-yellow);">0</b></span>
+      <span>TIME: <b id="game-timer" style="color:var(--neon-cyan);">20</b>s</span>
+    </div>
+
+    <div class="exp-bar-wrap">
+      <div class="exp-bar-fill" id="exp-bar"></div>
+    </div>
+
+    <div id="game-arena">
+      <p style="font-size:21px; color:#cbd5e1; text-align:center; margin-bottom:16px;">
+        Kumpulin EXP cuma dari foto aku, awas kepencet spike! 💣
+      </p>
+      <button class="btn-retro" onclick="startExpGame()">▶ START GAME</button>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-retro btn-dark" onclick="navSlide(3)">◀ BOOSTER</button>
+      <button class="btn-retro btn-cyan" onclick="navSlide(5)">NEXT STAGE ▶</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: TOMBOL KABUR -->
+  <section id="slide-5" class="slide">
+    <h2>BONUS QUESTION 👾</h2>
+    <p class="subtitle">Jawab jujur sebelum lanjut ke pesan terakhir:</p>
+
+    <div class="trap-box" id="trap-area">
+      <h3 id="trap-question" style="font-family:'Press Start 2P'; font-size:13px; line-height:1.6; text-align:center; color:#fff;">
+        JANJI YA HABIS INI SEMANGAT LAGI DAN SAYANG AKU SELALU? 🥺
+      </h3>
+      <div class="trap-buttons">
+        <button class="btn-retro btn-cyan" id="btn-yes" onclick="sayYes()">JANJI! 💖</button>
+        <button class="btn-retro btn-dark" id="btn-no" onmouseover="dodgeButton()" onclick="dodgeButton()">NGGAK MAU 😝</button>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-retro btn-dark" onclick="navSlide(4)">◀ ARCADE</button>
+      <button class="btn-retro btn-yellow" onclick="navSlide(6)">FINAL MESSAGE ▶</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: SURAT PENUTUP -->
+  <section id="slide-6" class="slide">
+    <div class="retro-window">
+      <div class="window-header">
+        <span>FOR_DIMAS.TXT</span>
+        <div class="window-dots"><span></span><span></span></div>
+      </div>
+      <div class="window-body">
+        <h2>ONE LAST NOTE 💌</h2>
+        <div class="love-note">
+          <p id="typewriter-text"></p>
+        </div>
+        <button class="btn-retro" style="margin-top:16px;" onclick="celebrateConfetti()">🎉 KIRIM PELUK & KONFETI</button>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-retro btn-dark" onclick="navSlide(5)">◀ BACK</button>
+      <button class="btn-retro btn-cyan" onclick="navSlide(1)">🔄 RESTART</button>
+    </div>
+  </section>
+
+  <!-- MODAL ZOOM FOTO -->
+  <div id="photo-modal" onclick="closePhoto()">
+    <img id="modal-img" src="" alt="Zoom Foto">
+    <p id="modal-caption"></p>
+    <small style="font-size:18px; color:#94a3b8; margin-top:10px;">[TAP DI MANA SAJA UNTUK TUTUP]</small>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="bottom-bar">
+    <div class="dots">
+      <div class="dot active" onclick="navSlide(1)"></div>
+      <div class="dot" onclick="navSlide(2)"></div>
+      <div class="dot" onclick="navSlide(3)"></div>
+      <div class="dot" onclick="navSlide(4)"></div>
+      <div class="dot" onclick="navSlide(5)"></div>
+      <div class="dot" onclick="navSlide(6)"></div>
+    </div>
+    <button class="music-toggle" id="music-btn" onclick="toggleMusic()">▶ ILYSB</button>
+  </div>
+
+  <script>
+    const music = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    let isPlaying = false;
+
+    /* =========================================
+       AMBIENT FLOATING BACKGROUND GENERATOR
+       ========================================= */
+    function spawnAmbientParticle() {
+      const container = document.getElementById('ambient-bg');
+      if (!container) return;
+
+      const el = document.createElement('div');
+      el.className = 'ambient-particle';
+      const items = ['💖', '✨', '⭐', '🌸', '💫', '👾', '💜'];
+      el.textContent = items[Math.floor(Math.random() * items.length)];
+      el.style.left = (Math.random() * 96) + 'vw';
+      el.style.fontSize = (14 + Math.random() * 14) + 'px';
+      el.style.setProperty('--sway', (Math.random() * 80 - 40) + 'px');
+
+      const duration = 7 + Math.random() * 6;
+      el.style.animationDuration = duration + 's';
+      container.appendChild(el);
+
+      setTimeout(() => { if (el.parentNode) el.remove(); }, duration * 1000);
+    }
+
+    setInterval(spawnAmbientParticle, 650);
+    for (let i = 0; i < 8; i++) setTimeout(spawnAmbientParticle, i * 250);
+
+    /* =========================================
+       RETRO 8-BIT SOUND EFFECTS (WEB AUDIO API)
+       ========================================= */
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx;
+
+    function playSFX(type) {
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(540, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'smash') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(150, now);
+          osc.frequency.exponentialRampToValueAtTime(32, now + 0.28);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'coin') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(987.77, now);
+          osc.frequency.setValueAtTime(1318.51, now + 0.07);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === 'dodge') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.linearRampToValueAtTime(600, now + 0.12);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === 'win') {
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.09);
+            g.gain.setValueAtTime(0.09, now + idx * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.18);
+            o.start(now + idx * 0.09);
+            o.stop(now + idx * 0.09 + 0.18);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function spawnFloatingText(x, y, text, color = '#fee440') {
+      const spark = document.createElement('div');
+      spark.className = 'pixel-spark';
+      spark.textContent = text;
+      spark.style.color = color;
+      spark.style.left = x + 'px';
+      spark.style.top = y + 'px';
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 850);
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      if (!e.target.closest('button') && !e.target.closest('.rain-polaroid') && !e.target.closest('.game-entity')) {
+        playSFX('click');
+        const labels = ['+1 ❤️', '✨', '★', '♥'];
+        spawnFloatingText(e.clientX, e.clientY, labels[Math.floor(Math.random() * labels.length)]);
+      }
+    });
+
+    function startJourney() {
+      playSFX('win');
+      goToSlide(2);
+      music.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = '⏸ ILYSB';
+      }).catch(() => {});
+    }
+
+    function navSlide(num) {
+      playSFX('click');
+      goToSlide(num);
+    }
+
+    function toggleMusic() {
+      playSFX('click');
+      if (isPlaying) {
+        music.pause();
+        musicBtn.textContent = '▶ ILYSB';
+      } else {
+        music.play();
+        musicBtn.textContent = '⏸ ILYSB';
+      }
+      isPlaying = !isPlaying;
+    }
+
+    function goToSlide(slideNumber) {
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      document.getElementById('slide-' + slideNumber).classList.add('active');
+
+      document.querySelectorAll('.dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx + 1 === slideNumber);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (slideNumber === 2) {
+        startPhotoRain();
+      } else {
+        stopPhotoRain();
+      }
+
+      if (slideNumber !== 4) {
+        stopExpGame();
+      }
+
+      if (slideNumber === 6) startTypewriter();
+    }
+
+    /* =========================================
+       SLIDE 2: LOGIKA HUJAN 9 FOTO
+       ========================================= */
+    const photoList = [
+      { src: 'dimas1.jpeg', tag: 'uniqlo', caption: 'Keliatan banget aku imutnya❤️' },
+      { src: 'dimas2.jpg', tag: 'potobox ikaan', caption: 'Ganteng banget cowo gua brayyy ✨' },
+      { src: 'dimas3.jpg', tag: 'kebab baba rafi', caption: 'Nunggu kebab enak sama orang yang bikin enak, ups🥰' },
+      { src: 'dimas5.jpg', tag: 'waterfront qkqk', caption: 'Foto sama orang susah senyum di kamera💕' },
+      { src: 'dimas6.jpg', tag: 'dimsum sintang', caption: 'Senyum dikit kekkkk untung ganteng:)' },
+      { src: 'dimas7.jpeg', tag: 'lokale', caption: 'Lego date, sayang banget aku:33' },
+      { src: 'dimas9.jpeg', tag: 'lampu merah', caption: 'Macet-macetan setelah sekian lama ditinggalin:((' },
+      { src: 'dimas10.jpg', tag: 'rumah pacarku', caption: 'Sayang aku banget ta ceng?✨' },
+      { src: 'dimas12.jpg', tag: 'potobox biribiri', caption: 'Pulang photobox malah berantem, awas ya lu.' }
+    ];
+
+    let rainTimer = null;
+    let rainIdx = 0;
+    let isRainPaused = false;
+
+    function spawnRainPhoto() {
+      if (isRainPaused) return;
+      const arena = document.getElementById('rain-arena');
+      if (!arena) return;
+
+      const item = photoList[rainIdx % photoList.length];
+      rainIdx++;
+
+      const card = document.createElement('div');
+      card.className = 'rain-polaroid';
+
+      const maxLeft = Math.max(10, arena.clientWidth - 130);
+      card.style.left = Math.floor(Math.random() * maxLeft) + 'px';
+
+      const rotStart = (Math.random() * 24 - 12).toFixed(1) + 'deg';
+      const rotEnd = (Math.random() * 24 - 12).toFixed(1) + 'deg';
+      card.style.setProperty('--rot-start', rotStart);
+      card.style.setProperty('--rot-end', rotEnd);
+
+      const duration = 5.5 + Math.random() * 2.5;
+      card.style.animationDuration = duration + 's';
+
+      card.innerHTML = `<img src="${item.src}" alt="${item.tag}"><span>${item.tag}</span>`;
+
+      card.onpointerdown = (e) => {
+        e.stopPropagation();
+        openPhoto(item.src, item.caption);
+      };
+
+      arena.appendChild(card);
+
+      card.addEventListener('animationend', () => {
+        if (card.parentNode) card.remove();
+      });
+    }
+
+    function startPhotoRain() {
+      stopPhotoRain();
+      isRainPaused = false;
+      const arena = document.getElementById('rain-arena');
+      arena.classList.remove('paused');
+      document.getElementById('pause-rain-btn').textContent = '⏸ PAUSE HUJAN';
+
+      spawnRainPhoto();
+      setTimeout(spawnRainPhoto, 650);
+      setTimeout(spawnRainPhoto, 1300);
+
+      rainTimer = setInterval(spawnRainPhoto, 1150);
+    }
+
+    function stopPhotoRain() {
+      if (rainTimer) {
+        clearInterval(rainTimer);
+        rainTimer = null;
+      }
+      const arena = document.getElementById('rain-arena');
+      if (arena) arena.innerHTML = '';
+    }
+
+    function toggleRainPause() {
+      playSFX('click');
+      const arena = document.getElementById('rain-arena');
+      const btn = document.getElementById('pause-rain-btn');
+      isRainPaused = !isRainPaused;
+
+      if (isRainPaused) {
+        arena.classList.add('paused');
+        btn.textContent = '▶ LANJUT HUJAN';
+      } else {
+        arena.classList.remove('paused');
+        btn.textContent = '⏸ PAUSE HUJAN';
+      }
+    }
+
+    function openPhoto(src, caption) {
+      playSFX('coin');
+      document.getElementById('rain-arena').classList.add('paused');
+      document.getElementById('modal-img').src = src;
+      document.getElementById('modal-caption').textContent = caption;
+      document.getElementById('photo-modal').classList.add('open');
+    }
+
+    function closePhoto() {
+      playSFX('click');
+      document.getElementById('photo-modal').classList.remove('open');
+      if (!isRainPaused) {
+        document.getElementById('rain-arena').classList.remove('paused');
+      }
+    }
+
+    /* =========================================
+       SLIDE 3: MOOD BOOSTER & STRESS SMASHER
+       ========================================= */
+    let moodLevel = 35;
+    const comfortMessages = {
+      smash: [
+        "DUAR! 💥 Semua rasa kesel dan emosi negatif barusan udah dihancurin!",
+        "Wajar banget kalo kamu marah, cerita sama aku ya sayangku.",
+        "Lepasin aja amarahnya di sini, jangan dipendem sendirian ya!"
+      ],
+      trash: [
+        "CLING! 🗑️ Pikiran berat dan omongan yang bikin sakit hati udah dibuang ke tempat sampah!",
+        "Kamu ga harus selalu nyenengin semua orang. Fokus jaga kewarasan kamu aja.",
+        "Yang bikin hati kamu sempit, marah, kecewa, sedih, biar aku yang bantu buang jauh-jauh."
+      ],
+      breath: [
+        "Tarik napas pelan 4 detik... tahan... hembuskan... 🌬️ Kamu aman di sini.",
+        "Kasih waktu buat diri kamu tenang dulu.",
+        "Tenang ya, badai hujan angin ribut ga akan ngurangin nilai kamu di mataku sedikit pun."
+      ],
+      hug: [
+        "PELUK VIRTUAL TERKIRIM! 🫂❤️ Aku selalu dukung kamu, apa pun yang terjadi.",
+        "Kalau dunia lagi ga sejalan sama kamu, ingat kamu selalu punya aku buat pulang.",
+        "I love you so bad, Sayang. Jangan sedih dan marah lama-lama ya, aku sayang banget sama kamu!"
+      ]
+    };
+    const msgIndex = { smash: 0, trash: 0, breath: 0, hug: 0 };
+
+    function smashStress(mode) {
+      const box = document.getElementById('comfort-text');
+      const bar = document.getElementById('mood-bar');
+      const pct = document.getElementById('mood-percent');
+
+      if (mode === 'smash' || mode === 'trash') {
+        playSFX('smash');
+        document.body.classList.remove('shake');
+        void document.body.offsetWidth;
+        document.body.classList.add('shake');
+      } else {
+        playSFX('coin');
+      }
+
+      const list = comfortMessages[mode];
+      box.textContent = list[msgIndex[mode] % list.length];
+      msgIndex[mode]++;
+
+      moodLevel = Math.min(100, moodLevel + 15);
+      bar.style.width = moodLevel + '%';
+      pct.textContent = moodLevel === 100 ? '100% MAX! 🌟' : moodLevel + '%';
+
+      if (moodLevel === 100 && mode === 'hug') {
+        launchConfetti();
+      }
+    }
+
+    /* =========================================
+       SLIDE 4: MINI-GAME TAP NANAT & DODGE SPIKES
+       ========================================= */
+    let exp = 0;
+    let timeLeft = 20;
+    let gameInterval = null;
+    let spawnInterval = null;
+
+    function updateExpUI() {
+      const lvl = Math.floor(exp / 100) + 1;
+      const barPct = exp % 100;
+      document.getElementById('game-exp').textContent = exp;
+      document.getElementById('game-lvl').textContent = lvl;
+      document.getElementById('exp-bar').style.width = barPct + '%';
+    }
+
+    function stopExpGame() {
+      if (gameInterval) clearInterval(gameInterval);
+      if (spawnInterval) clearInterval(spawnInterval);
+      gameInterval = null;
+      spawnInterval = null;
+    }
+
+    function startExpGame() {
+      playSFX('coin');
+      stopExpGame();
+      exp = 0;
+      timeLeft = 20;
+      updateExpUI();
+      document.getElementById('game-timer').textContent = timeLeft;
+
+      const arena = document.getElementById('game-arena');
+      arena.innerHTML = '';
+
+      spawnInterval = setInterval(() => {
+        const isSpike = Math.random() < 0.42; // 42% spike, 58% foto Nanat
+        const target = document.createElement('div');
+        target.className = 'game-entity';
+        target.style.left = (6 + Math.random() * 78) + '%';
+        target.style.animationDuration = (1.7 + Math.random() * 1.1) + 's';
+
+        if (isSpike) {
+          target.classList.add('spike-target');
+          const spikes = ['💣', '🦔', '⚡'];
+          target.textContent = spikes[Math.floor(Math.random() * spikes.length)];
+
+          target.onpointerdown = (e) => {
+            e.stopPropagation();
+            playSFX('smash');
+            exp = Math.max(0, exp - 20);
+            updateExpUI();
+            spawnFloatingText(e.clientX, e.clientY, '-20 EXP! 💥', '#ff4d6d');
+
+            document.body.classList.remove('shake', 'damage-flash');
+            void document.body.offsetWidth;
+            document.body.classList.add('shake', 'damage-flash');
+            setTimeout(() => document.body.classList.remove('damage-flash'), 220);
+
+            target.remove();
+          };
+        } else {
+          target.classList.add('nanat-target');
+          // Otomatis coba nanat.jpeg, kalau tidak ada fallback ke nanat.jpg
+          target.innerHTML = `<img src="nanat.jpeg" onerror="this.onerror=null; this.src='nanat.jpg';" alt="Aku">`;
+
+          target.onpointerdown = (e) => {
+            e.stopPropagation();
+            playSFX('coin');
+            exp += 15;
+            updateExpUI();
+            spawnFloatingText(e.clientX, e.clientY, '+15 EXP 💖', '#00f5d4');
+            target.remove();
+          };
+        }
+
+        arena.appendChild(target);
+        setTimeout(() => { if (target.parentNode) target.remove(); }, 2900);
+      }, 460);
+
+      gameInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById('game-timer').textContent = timeLeft;
+        if (timeLeft <= 0) {
+          stopExpGame();
+          playSFX('win');
+          const finalLvl = Math.floor(exp / 100) + 1;
+          const rank = exp >= 150
+            ? 'BUCIN LEVEL DEWA! FOKUS BANGET SAMA AKU!!!🏆'
+            : 'GGWP! EXP BERHASIL DIKUMPULIN ❤️';
+          arena.innerHTML = `
+            <img class="reward-photo" src="nanat2.jpeg" onerror="this.onerror=null; this.src='nanat2.jpg';" alt="Nanat 2">
+            <p style="font-family:'Press Start 2P'; font-size:10px; color:var(--neon-yellow); margin-bottom:8px;">
+              TIME UP! LVL ${finalLvl} (${exp} EXP)
+            </p>
+            <p style="font-size:18px; color:#fff; margin-bottom:12px; text-align:center;">${rank}</p>
+            <button class="btn-retro" onclick="startExpGame()">🔄 PLAY AGAIN</button>
+          `;
+          launchConfetti();
+        }
+      }, 1000);
+    }
+
+    /* =========================================
+       SLIDE 5: TOMBOL KABUR
+       ========================================= */
+    let dodgeCount = 0;
+    const funnyTexts = [
+      'EITS MELESET! 😜',
+      'GABISA DIPENCET 🏃‍♂️',
+      'ERROR 404 👾',
+      'PENCET JANJI AJA 💖',
+      'WLEE NGGAK KENA 😝'
+    ];
+
+    function dodgeButton() {
+      playSFX('dodge');
+      const btnNo = document.getElementById('btn-no');
+      const btnYes = document.getElementById('btn-yes');
+      const area = document.getElementById('trap-area');
+
+      const maxX = area.clientWidth - btnNo.offsetWidth - 16;
+      const maxY = area.clientHeight - btnNo.offsetHeight - 16;
+
+      btnNo.style.position = 'absolute';
+      btnNo.style.left = Math.max(8, Math.random() * maxX) + 'px';
+      btnNo.style.top = Math.max(8, Math.random() * maxY) + 'px';
+      btnNo.textContent = funnyTexts[dodgeCount % funnyTexts.length];
+
+      dodgeCount++;
+      const scale = Math.min(1.45, 1 + dodgeCount * 0.09);
+      btnYes.style.transform = `scale(${scale})`;
+    }
+
+    function sayYes() {
+      playSFX('win');
+      document.getElementById('trap-question').innerHTML = 'YEAY! AKU SELALU BANGGA SAMA KAMU DIMAS EFENDI CAYANGKUUUUUU! 🥰💖';
+      document.getElementById('btn-no').style.display = 'none';
+      document.getElementById('btn-yes').style.transform = 'scale(1.1)';
+      launchConfetti();
+    }
+
+    /* =========================================
+       SLIDE 6: TYPEWRITER & CONFETTI
+       ========================================= */
+    const letterContent = `Hai sayangku ,\n\nAku tau belakangan ini kondisi kita lagi susah banget dan ga memungkinkan. Wajar banget seng kalo kamu cape, kecewa, atau marah.\n\nTapi inget ya ceng kalo kamu ga sendirian, ada aku yg selalu dukung kamu, aku selalu ada di pihak kamu, dengerin kamu, dan sayang kamu apa adanya.\n\nMeskipun kamu ribut mulu gara-gara aku sih awkwkowkw. Terima kasih ya kamu udah belain aku di depan keluarga kamu, baik-baik ya ceng.\n\n— Dari aku yang selalu sayang kamu, love u❤️`;
+    let typeIdx = 0;
+    let isTyping = false;
+
+    function startTypewriter() {
+      if (isTyping) return;
+      const el = document.getElementById('typewriter-text');
+      el.innerHTML = '';
+      typeIdx = 0;
+      isTyping = true;
+
+      const timer = setInterval(() => {
+        if (typeIdx < letterContent.length) {
+          const char = letterContent.charAt(typeIdx);
+          el.innerHTML += char === '\n' ? '<br>' : char;
+          typeIdx++;
+        } else {
+          clearInterval(timer);
+          isTyping = false;
+        }
+      }, 28);
+    }
+
+    function celebrateConfetti() {
+      playSFX('win');
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const colors = ['#ff4d8d', '#00f5d4', '#fee440', '#ffffff', '#a855f7'];
+      for (let i = 0; i < 45; i++) {
+        const conf = document.createElement('div');
+        conf.className = 'confetti';
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 3300);
+      }
+    }
+  </script>
+</body>
+</html>
